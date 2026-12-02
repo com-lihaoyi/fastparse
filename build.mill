@@ -15,16 +15,19 @@ import mill.javalib.api.JvmWorkerUtil.isScala3
 import mill.util.VcsVersion
 import com.github.lolgab.mill.mima._
 
-val scala3 = "3.3.3"
+val scala3 = "3.3.8"
 val scala213 = "2.13.14"
 val scala212 = "2.12.19"
 val scalaJS1 = "1.16.0"
-val scalaNative05 = "0.5.1"
+val scalaNative05 = "0.5.13"
 val crossVersions = Seq(scala3, scala213, scala212)
 
 object fastparse extends Module{
   object jvm extends Cross[fastparseJvmModule](crossVersions)
   trait fastparseJvmModule extends FastparseModule{
+    // Use VarHandle-based lazy vals instead of sun.misc.Unsafe (deprecated since Java 23)
+    override def scalacOptions = super.scalacOptions() ++
+      Seq("-Yfuture-lazy-vals", "-java-output-version", "11").filter(_ => isScala3(crossScalaVersion))
     object test extends ScalaTests with CommonTestModule
   }
 
