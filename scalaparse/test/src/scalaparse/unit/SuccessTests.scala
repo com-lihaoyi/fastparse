@@ -130,6 +130,18 @@ object SuccessTests extends TestSuite{
       """.stripMargin
     )
     test - check(
+      """object Symbols {
+        |  object !
+        |  object ~
+        |  object +
+        |  object -
+        |  val refs = (!, ~, +, -)
+        |  val names = (!.toString, ~.toString, +.toString, -.toString)
+        |  val unary = (!false, ~1, +2, -3)
+        |}
+      """.stripMargin
+    )
+    test - check(
       """object O {
         |  def x: Q.type#/* line: 2 */Inner
         |}

@@ -1,5 +1,10 @@
 @import Main._
 @sect{Change Log}
+    @sect{Unreleased}
+        @ul
+            @li
+                ScalaParse now accepts references to objects named @code{!}, @code{~},
+                @code{+} or @code{-} @lnk("#183", "https://github.com/com-lihaoyi/fastparse/issues/183")
     @sect{3.1.1}
         @ul
             @li
