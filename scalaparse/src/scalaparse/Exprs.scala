@@ -82,7 +82,8 @@ trait Exprs extends Core with Types with Xml{
     def MatchAscriptionSuffix[$: P] = P(`match` ~/ "{" ~ CaseClauses | Ascription)
     def ExprPrefix[$: P] = P( WL ~ CharIn("\\-+!~") ~~ !syntax.Basic.OpChar ~ WS)
     def ExprSuffix[$: P] = P( (WL ~ "." ~/ Id | WL ~ TypeArgs | NoSemis ~ ArgList).repX ~~ (NoSemis  ~ Underscore).? )
-    def PrefixExpr[$: P] = P( ExprPrefix.? ~ SimpleExpr )
+    // Without an operand, a prefix operator can be an identifier, as in !.toString.
+    def PrefixExpr[$: P] = P( ExprPrefix ~ SimpleExpr | SimpleExpr )
 
     // Intermediate `WL` needs to always be non-cutting, because you need to
     // backtrack out of `InfixSuffix` into `PostFixSuffix` if it doesn't work out
